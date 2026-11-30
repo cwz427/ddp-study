@@ -142,3 +142,5 @@ python bench.py --world 2 --width 64 --depth 64 --base HEAD --rounds 3   # 大�
 
 > [!IMPORTANT]
 > **向 v2（分桶 Bucketing）演进的直接动机**：`v0`（逐张量，耗时卡在 $N\alpha$）和 `v1`（全模型拼成单块，峰值内存 $+1\times S$、大块传输退化、且必须等 backward 全部算完才能发）刚好是两个极端。引入 `bucket_cap_mb` 把张量切成固定上限的分桶，就能同时控住启动次数、临时缓冲上限与单次消息粒度，并为 `v3` 反向计算与通信流水重叠铺平道路。
+
+<!-- test PR from account B -->
