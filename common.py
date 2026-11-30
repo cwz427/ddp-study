@@ -37,7 +37,7 @@ def launch(fn, world, *args):
 
 # ----------------------------------------------------------------------------- 模型
 class ToyNet(nn.Module):
-    """正确性校验用：覆盖 冻结参数 / 确定性 buffer / 可选分支（未用参数）。"""
+    """正确性校验用：覆盖 冻结参数 / 确定性 buffer / 混合 dtype buffer / 可选分支（未用参数）。"""
 
     def __init__(self, d_in=16, d_h=32, d_out=4):
         super().__init__()
@@ -49,6 +49,8 @@ class ToyNet(nn.Module):
         self.branch = nn.Linear(d_h, d_h)
         self.head = nn.Linear(d_h, d_out)
         self.register_buffer("scale", torch.ones(d_h))
+        # int64 buffer（不参与 forward）：检验合并通信的按 dtype 分组路径
+        self.register_buffer("counter", torch.zeros(3, dtype=torch.long))
 
     def forward(self, x, use_branch=True):
         h = F.relu(self.norm(self.fc1(x)))

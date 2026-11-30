@@ -33,6 +33,7 @@ def make_model(rank):
     m = ToyNet(D_IN, D_H, D_OUT)
     if rank != 0:
         m.scale.fill_(99.0)                 # 扰动确定性 buffer，防止"默认值相同"导致广播校验假阳性
+        m.counter.fill_(7 + rank)           # int64 buffer 同样扰动
     return m
 
 
